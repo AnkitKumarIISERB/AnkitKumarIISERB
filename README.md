@@ -36,15 +36,18 @@ I build applied AI systems end to end — from multimodal models and speech pipe
 
 ### [aeon](https://github.com/aeon-toolkit/aeon)
 
-Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **4 merged pull requests covering documentation, examples, tests, and maintenance**, all reviewed and accepted by maintainers:
+Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **8 merged pull requests covering bug fixes, tests, documentation, and maintenance**, all reviewed and accepted by maintainers:
 
-- **[PR #3736](https://github.com/aeon-toolkit/aeon/pull/3736)** — standardized NumPy terminology by replacing remaining “indexes” references with “indices” in docstrings and comments across 13 files, covering segmentation, benchmarking, shapelet, transformations, and utility modules.
-- **[PR #3748](https://github.com/aeon-toolkit/aeon/pull/3748)** — cleared stale `ImportError` output from the `data_unequal` documentation notebook after identifying that it came from an incompatible previous sklearn environment.
-- **[PR #3813](https://github.com/aeon-toolkit/aeon/pull/3813)** — reran the SAST and forecasting notebooks in a current Python 3.12 environment and removed stale `NameError` outputs from the rendered documentation.
-- **[PR #3949](https://github.com/aeon-toolkit/aeon/pull/3949)** — added tests for `get_unchanged_and_required_params_as_str` and fixed its handling of variadic parameters such as `*args` and `**kwargs`.
+- **[PR #3998](https://github.com/aeon-toolkit/aeon/pull/3998)**: fixed `STLSeriesTransformer` returning all-NaN output with `robust=True` and large outliers. Traced the cause to `fastmath=True` letting the compiler drop an `np.isnan` fallback in the Numba kernels, and moved the fallback into `_est_point_nb`. Benchmarked it against the alternative `fastmath={"contract"}` fix, which was about 20% slower.
+- **[PR #3986](https://github.com/aeon-toolkit/aeon/pull/3986)**: fixed STL leaving values unset after the last knot when `trend_jump` or `seasonal_jump` was 3 or more. Replaced two duplicated interpolation loops with one helper and added regression tests that fail on the old code.
+- **[PR #3958](https://github.com/aeon-toolkit/aeon/pull/3958)**: made `HydraTransformer` raise a clear error for series shorter than 6 timepoints instead of failing obscurely.
+- **[PR #3950](https://github.com/aeon-toolkit/aeon/pull/3950)**: fixed `sklearn_estimator_identifier` so it no longer unwraps sklearn transformers that have an `estimator` attribute.
+- **[PR #3949](https://github.com/aeon-toolkit/aeon/pull/3949)**: added tests for `get_unchanged_and_required_params_as_str` and fixed its handling of variadic parameters such as `*args` and `**kwargs`.
+- **[PR #3813](https://github.com/aeon-toolkit/aeon/pull/3813)**: reran the SAST and forecasting notebooks in a current Python 3.12 environment and removed stale `NameError` outputs from the rendered documentation.
+- **[PR #3748](https://github.com/aeon-toolkit/aeon/pull/3748)**: cleared stale `ImportError` output from the `data_unequal` documentation notebook after identifying that it came from an incompatible previous sklearn environment.
+- **[PR #3736](https://github.com/aeon-toolkit/aeon/pull/3736)**: standardized NumPy terminology by replacing remaining "indexes" references with "indices" in docstrings and comments across 13 files.
 
-These contributions focus on documentation quality, reproducible examples, terminology consistency, test coverage, and keeping generated output trustworthy.
-
+Four of the eight are bug fixes, including two in the STL implementation, where I validated the fixes against a reference implementation (statsmodels) before submitting.
 ---
 
 ## How I work
