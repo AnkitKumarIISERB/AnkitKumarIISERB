@@ -47,7 +47,7 @@ Contributor to **aeon**, a JMLR-published Python library for time-series machine
 - **[PR #3748](https://github.com/aeon-toolkit/aeon/pull/3748)**: cleared stale `ImportError` output from the `data_unequal` documentation notebook after identifying that it came from an incompatible previous sklearn environment.
 - **[PR #3736](https://github.com/aeon-toolkit/aeon/pull/3736)**: standardized NumPy terminology by replacing remaining "indexes" references with "indices" in docstrings and comments across 13 files.
 
-Four of the eight are bug fixes, including two in the STL implementation, where I validated the fixes against a reference implementation (statsmodels) before submitting.
+
 ---
 
 ## How I work
