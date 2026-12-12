@@ -36,8 +36,10 @@ I build applied AI systems end to end — from multimodal models and speech pipe
 
 ### [aeon](https://github.com/aeon-toolkit/aeon)
 
-Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **8 merged pull requests and 2 under review covering bug fixes, tests, documentation, and maintenance**, all reviewed and accepted by maintainers:
+Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **10 merged pull requests and 1 under review covering bug fixes, tests, documentation, and maintenance**, all reviewed and accepted by maintainers:
 
+- **[PR #4046](https://github.com/aeon-toolkit/aeon/pull/4046)**: fixed `z_normalization` returning -1 for constant series such as `np.full(10, 1 / 3)` because of floating-point rounding in the standard deviation; added exact constant-series detection and regression tests across float dtypes.
+- **[PR #4040](https://github.com/aeon-toolkit/aeon/pull/4040)**: restored the missing low-pass LOESS step in `STLSeriesTransformer` and extrapolated cycle-subseries, bringing default trend and seasonal outputs in line with statsmodels.
 - **[PR #3998](https://github.com/aeon-toolkit/aeon/pull/3998)**: fixed `STLSeriesTransformer` returning all-NaN output with `robust=True` and large outliers. Traced the cause to `fastmath=True` letting the compiler drop an `np.isnan` fallback in the Numba kernels, and moved the fallback into `_est_point_nb`. Benchmarked it against the alternative `fastmath={"contract"}` fix, which was about 20% slower.
 - **[PR #3986](https://github.com/aeon-toolkit/aeon/pull/3986)**: fixed STL leaving values unset after the last knot when `trend_jump` or `seasonal_jump` was 3 or more. Replaced two duplicated interpolation loops with one helper and added regression tests that fail on the old code.
 - **[PR #3958](https://github.com/aeon-toolkit/aeon/pull/3958)**: made `HydraTransformer` raise a clear error for series shorter than 6 timepoints instead of failing obscurely.
