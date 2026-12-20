@@ -36,8 +36,9 @@ I build applied AI systems end to end — from multimodal models and speech pipe
 
 ### [aeon](https://github.com/aeon-toolkit/aeon)
 
-Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **10 merged pull requests and 1 under review covering bug fixes, tests, documentation, and maintenance**, all reviewed and accepted by maintainers:
+Contributor to **aeon**, a JMLR-published Python library for time-series machine learning. I have **11 merged pull requests** covering bug fixes, tests, documentation, and maintenance, all reviewed and accepted by maintainers:
 
+- **[PR #4126](https://github.com/aeon-toolkit/aeon/pull/4126)**: fixed robust STL by preserving trend and seasonal buffers between outer iterations instead of resetting them to zero. This aligns robust trend and seasonal outputs with statsmodels to about 1e-13 and adds a regression test for fixed values.
 - **[PR #4046](https://github.com/aeon-toolkit/aeon/pull/4046)**: fixed `z_normalization` returning -1 for constant series such as `np.full(10, 1 / 3)` because of floating-point rounding in the standard deviation; added exact constant-series detection and regression tests across float dtypes.
 - **[PR #4040](https://github.com/aeon-toolkit/aeon/pull/4040)**: restored the missing low-pass LOESS step in `STLSeriesTransformer` and extrapolated cycle-subseries, bringing default trend and seasonal outputs in line with statsmodels.
 - **[PR #3998](https://github.com/aeon-toolkit/aeon/pull/3998)**: fixed `STLSeriesTransformer` returning all-NaN output with `robust=True` and large outliers. Traced the cause to `fastmath=True` letting the compiler drop an `np.isnan` fallback in the Numba kernels, and moved the fallback into `_est_point_nb`. Benchmarked it against the alternative `fastmath={"contract"}` fix, which was about 20% slower.
